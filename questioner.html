@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h2 { margin-bottom: 20px; }
+    .answers { margin: 15px 0; }
+    .answers label { display: block; margin: 5px 0; font-size: 18px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2 id="questionLabel"></h2>
+  <div class="answers" id="answers"></div>
+  <button id="nextButton">Dalej</button>
+
+  <script>
+    // 🔹 Tablica pytań (przykład — podmienisz na swoje)
+  const questions = [
+  {question:"Za twórcę terminu kryminologia uważa się",answers:["Topinard’a","Monteskiusza","Tyszkiewicza"],correct:"Topinard’a"},
+  {question:"Podwalin kryminologii należy doszukiwać się",answers:["w rozwoju nauk przyrodniczych oraz humanistycznych","w rozwoju nauk ścisłych","w rozwoju nauk prawnych"],correct:"w rozwoju nauk przyrodniczych oraz humanistycznych"},
+  {question:"Termin kryminologia pochodzi od",answers:["greckich słów crimen","nauk prawnych","od kontekstu społecznego"],correct:"greckich słów crimen"},
+  {question:"Kryminologia w ujęciu encyklopedycznym to nauka",answers:["zajmująca się badaniem przestępstw","zajmująca się procesami społecznymi","zajmująca się mechanizmami kontroli społecznej"],correct:"zajmująca się badaniem przestępstw"},
+  {question:"Przedmiotem kryminologii jest",answers:["przestępstwo, przestępca, przestępczość","nauki społeczne","przestępczość"],correct:"przestępstwo, przestępca, przestępczość"},
+  {question:"Kryminologia poszukuje m.in. odpowiedzi na pytanie",answers:["dlaczego rozmiary przestępczości zmieniają się w czasie","dlaczego zachodzą zmiany w społeczeństwie","dlaczego społeczeństwo zmienia się w czasie"],correct:"dlaczego rozmiary przestępczości zmieniają się w czasie"},
+  {question:"Do podstawowych działów kryminologii zaliczamy",answers:["fenomenologię (symptomatologia kryminalna)","politykę kryminalną","politykę penitencjarną"],correct:"fenomenologię (symptomatologia kryminalna)"},
+  {question:"Etiologia przestępczości to",answers:["przyczyny przestępczości","dyrektywy polityki kryminalnej","dyrektywy polityki penitencjarnej"],correct:"przyczyny przestępczości"},
+  {question:"Kryminologia pozytywistyczna narodziła się",answers:["w XIX wieku","w XX wieku",""],correct:"w XIX wieku"},
+  {question:"Kryminologia klasyczna narodziła się",answers:["w XVIII wieku","w XIX wieku","w XX wieku"],correct:"w XVIII wieku"},
+  {question:"Sprawcy należy przypisać",answers:["winę","czyn","społeczną szkodliwość"],correct:"czyn"},
+  {question:"Czyn musi być",answers:["zabroniony przez ustawę karną","zabroniony przez społeczeństwo","niedopuszczalny społecznie"],correct:"zabroniony przez ustawę karną"},
+  {question:"Z punktu widzenia normatywnego przestępcą jest osoba",answers:["prawomocnie skazana","wobec której wniesiono akt oskarżenia","której postawiono zarzuty"],correct:"prawomocnie skazana"},
+  {question:"Osoba sprawcy",answers:["jest przedmiotem badań kryminologicznych","nie jest przedmiotem badań kryminologicznych","jest przedmiotem badań socjologicznych"],correct:"jest przedmiotem badań kryminologicznych"},
+  {question:"Przestępczość wykryta to",answers:["zbiór czynów, których sprawcy zostali wykryci","zbiór czynów, których sąd orzekł o winie","zbiór czynów, których prokurator wniósł akt oskarżenia"],correct:"zbiór czynów, których sprawcy zostali wykryci"},
+  {question:"Przestępczość stwierdzona to",answers:["zbiór czynów, których wstępna kwalifikacja jako przestępstw została potwierdzona przez organy ścigania","zbiór czynów, których wstępna kwalifikacja nie została potwierdzona przez organy ścigania","zbiór czynów, których wina została stwierdzona"],correct:"zbiór czynów, których wstępna kwalifikacja jako przestępstw została potwierdzona przez organy ścigania"},
+  {question:"Patologie społeczne są",answers:["przedmiotem badań kryminologicznych","nie są przedmiotem badań kryminologicznych",""],correct:"przedmiotem badań kryminologicznych"},
+  {question:"Zjawisko społeczne patologiczne to",answers:["zachowanie działające destruktywnie na społeczeństwo","zachowanie powodujące zmiany społeczne","zachowanie stymulujące społeczeństwo do rozwoju"],correct:"zachowanie działające destruktywnie na społeczeństwo"},
+  {question:"Wiktymologia zajmuje się",answers:["ofiarami przestępstw","sprawcami przestępstw","patologiami społecznymi"],correct:"ofiarami przestępstw"},
+  {question:"Wiktymologia ogólna zajmuje się",answers:["wszystkimi formami pokrzywdzenia","wszystkimi formami winy","wszystkimi formami sprawstwa"],correct:"wszystkimi formami pokrzywdzenia"},
+  {question:"Kryminologia czerpie m.in do swoich badań z",answers:["medycyny i socjologii","fizyki i matematyki","biochemii"],correct:"medycyny i socjologii"},
+  {question:"Penologia to",answers:["nauka o karze kryminalnej","nauka o ofierze przestępstwa","nauka o sprawcy przestępstwa"],correct:"nauka o karze kryminalnej"},
+  {question:"Do statystyk kryminalnych zaliczamy m.in.",answers:["statystykę sądową i penitencjarną","statystykę więzienną","statystykę osób pokrzywdzonych"],correct:"statystykę sądową i penitencjarną"},
+  {question:"Statystyki kryminalne są",answers:["podstawowym źródłem informacji o przestępstwie","pośrednim źródłem informacji o przestępstwie","nie są źródłem informacji o przestępstwie"],correct:"podstawowym źródłem informacji o przestępstwie"},
+  {question:"„Ciemna liczba przestępstw” to",answers:["liczba przestępstw nieujawnionych i niezgłoszonych","liczba przestępstw zgłoszonych","liczba przestępstw ujawnionych"],correct:"liczba przestępstw nieujawnionych i niezgłoszonych"},
+  {question:"Określenie rozmiarów „ciemnej liczby”",answers:["nie jest możliwe","jest możliwe","jest możliwe przy badaniach statystycznych"],correct:"jest możliwe przy badaniach statystycznych"},
+  {question:"Za ojca kryminologii uznaje się",answers:["Lombroso","Tyszkiewicza","Schneidera"],correct:"Lombroso"},
+  {question:"R. Garofalo opracował teorię",answers:["przestępstwa naturalnego","przestępstwa okazjonalnego","przestępstwa stwierdzonego"],correct:"przestępstwa naturalnego"},
+  {question:"Według W. Świdy",answers:["przestępstwo jest zmienną zależną","przestępstwo jest zmienną niezależną","przestępstwo jest podkulturą"],correct:"przestępstwo jest zmienną zależną"},
+  {question:"L. Tyszkiewicz do determinantów przestępczości zaliczył",answers:["środowisko, organizm, tryb życia","podkulturę",""],correct:"środowisko, organizm, tryb życia"}
+];
+
+    let currentQuestion = 0;
+    let correctAnswersCount = 0;
+
+    const questionLabel = document.getElementById("questionLabel");
+    const answersDiv = document.getElementById("answers");
+    const nextButton = document.getElementById("nextButton");
+
+    function showQuestion() {
+      if (currentQuestion < questions.length) {
+        const q = questions[currentQuestion];
+        questionLabel.textContent = `Pytanie ${currentQuestion+1}/${questions.length}: ${q.question}`;
+        answersDiv.innerHTML = "";
+
+        q.answers.forEach(ans => {
+          const label = document.createElement("label");
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "answer";
+          radio.value = ans;
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(" " + ans));
+          answersDiv.appendChild(label);
+        });
+      } else {
+        showFinalResult();
+      }
+    }
+
+    function checkAnswer() {
+      const selected = document.querySelector("input[name='answer']:checked");
+      if (!selected) {
+        alert("Proszę wybrać odpowiedź.");
+        return;
+      }
+
+      const q = questions[currentQuestion];
+      if (selected.value === q.correct) {
+        correctAnswersCount++;
+        alert("Poprawna odpowiedź!");
+      } else {
+        alert("Błędna odpowiedź. Poprawna to: " + q.correct);
+      }
+
+      currentQuestion++;
+      showQuestion();
+    }
+
+    function showFinalResult() {
+      questionLabel.textContent = `Koniec quizu! Wynik: ${correctAnswersCount}/${questions.length}`;
+      answersDiv.innerHTML = "";
+      nextButton.style.display = "none";
+    }
+
+    nextButton.addEventListener("click", checkAnswer);
+
+    // Start
+    showQuestion();
+  </script>
+</body>
+</html>
